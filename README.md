@@ -2,7 +2,7 @@
 
 Site público do estúdio, publicado em [gamestudio42.github.io](https://gamestudio42.github.io/).
 
-**Open-source games. Play anywhere. Fork everything.**
+**Open-source games · Play in one click**
 
 Apresentação dos jogos e do desenvolvimento aberto em várias plataformas
 (navegador, desktop via Snap Store, e mobile no roadmap), com screenshots reais,
