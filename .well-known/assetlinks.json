@@ -5,9 +5,9 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "io.github.gamestudio42.kids",
+      "package_name": "br.com.gamestudio42.kids",
       "sha256_cert_fingerprints": [
-        "F1:6E:37:C2:00:97:66:1E:EB:FB:D0:01:6A:A8:91:3C:A0:6C:2F:0E:40:45:54:A7:B7:99:7E:E0:F7:BB:74:43",
+        "3B:58:69:D6:03:2B:04:51:3C:DD:F5:BF:A2:A5:E8:41:63:AE:4B:54:0B:B4:D7:E3:D4:CC:41:3B:C2:28:B6:F0",
         "DB:F5:13:96:46:EF:21:22:E0:38:3B:DF:FC:3B:CC:AD:C4:ED:D6:82:51:21:D0:4C:43:35:D5:82:4B:0A:94:7C"
       ]
     }

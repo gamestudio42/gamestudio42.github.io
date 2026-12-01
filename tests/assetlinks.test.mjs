@@ -17,7 +17,7 @@ test("build publishes .well-known/assetlinks.json and it parses as JSON", () => 
     const path = join(output, ".well-known", "assetlinks.json");
     const parsed = JSON.parse(readFileSync(path, "utf8"));
     assert.ok(Array.isArray(parsed));
-    assert.equal(parsed[0].target.package_name, "io.github.gamestudio42.kids");
+    assert.equal(parsed[0].target.package_name, "br.com.gamestudio42.kids");
   } finally {
     rmSync(output, { recursive: true, force: true });
   }
