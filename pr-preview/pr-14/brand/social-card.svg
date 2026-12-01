@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Game Studio 42">
+  <defs>
+    <style>
+      @font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk.ttf") format("truetype"); font-weight: 300 700; }
+      @font-face { font-family: "Studio Mono"; src: url("../assets/fonts/DejaVuSansMono.ttf") format("truetype"); font-weight: 400; }
+    </style>
+  </defs>
+  <rect width="1200" height="630" fill="#050805"/>
+  <image href="../favicon.svg" xlink:href="../favicon.svg" x="48" y="48" width="72" height="72"/>
+  <text x="140" y="94" fill="#f2f3e9" font-family="Space Grotesk, DejaVu Sans, sans-serif" font-size="28" font-weight="500" letter-spacing="-0.6">GAME STUDIO <tspan fill="#c2f879" font-weight="700">42</tspan></text>
+  <text x="48" y="250" fill="#f2f3e9" font-family="Space Grotesk, DejaVu Sans, sans-serif" font-size="52" font-weight="500" letter-spacing="-1.3">Jogos pequenos.</text>
+  <text x="48" y="318" fill="#f2f3e9" font-family="Space Grotesk, DejaVu Sans, sans-serif" font-size="52" font-weight="500" letter-spacing="-1.3">Mundos <tspan fill="#c2f879">inteiros.</tspan></text>
+  <rect x="48" y="390" width="292" height="52" fill="#c2f879"/>
+  <text x="72" y="422" fill="#050805" font-family="Space Grotesk, DejaVu Sans, sans-serif" font-size="20" font-weight="500">Play in one click</text>
+  <text x="48" y="560" fill="#96a388" font-family="Studio Mono, DejaVu Sans Mono, monospace" font-size="16" letter-spacing="2.2">GAMESTUDIO42.GITHUB.IO</text>
+  <rect x="612" y="48" width="540" height="304" fill="#050805"/>
+  <image href="../assets/games/urbe-oasis-full.webp" xlink:href="../assets/games/urbe-oasis-full.webp" x="612" y="48" width="540" height="304" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="612" y="324" width="168" height="28" fill="#050805" fill-opacity="0.82"/>
+  <text x="624" y="343" fill="#f2f3e9" font-family="Studio Mono, DejaVu Sans Mono, monospace" font-size="13" letter-spacing="1.8">URBE OASIS</text>
+  <rect x="612" y="366" width="263" height="148" fill="#050805"/>
+  <image href="../assets/games/vazante-full.webp" xlink:href="../assets/games/vazante-full.webp" x="612" y="366" width="263" height="148" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="612" y="486" width="128" height="28" fill="#050805" fill-opacity="0.82"/>
+  <text x="624" y="505" fill="#f2f3e9" font-family="Studio Mono, DejaVu Sans Mono, monospace" font-size="13" letter-spacing="1.8">VAZANTE</text>
+  <rect x="889" y="366" width="263" height="148" fill="#050805"/>
+  <image href="../assets/games/neo-urbe-full.webp" xlink:href="../assets/games/neo-urbe-full.webp" x="889" y="366" width="263" height="148" preserveAspectRatio="xMidYMid meet"/>
+  <rect x="889" y="486" width="140" height="28" fill="#050805" fill-opacity="0.82"/>
+  <text x="901" y="505" fill="#f2f3e9" font-family="Studio Mono, DejaVu Sans Mono, monospace" font-size="13" letter-spacing="1.8">NEO URBE</text>
+</svg>
