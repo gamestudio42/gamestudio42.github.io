@@ -29,7 +29,10 @@ for (const file of ["styles.css", "site.js", "favicon.svg", "favicon-32.png", "a
   copyFileSync(join(ROOT, file), join(DIST, file));
 }
 writeFileSync(join(DIST, "styles.css"), previewCss(readFileSync(join(ROOT, "styles.css"), "utf8"), base));
-for (const directory of ["brand", "assets"]) cpSync(join(ROOT, directory), join(DIST, directory), { recursive: true });
+for (const directory of ["brand", "assets", ".well-known"]) cpSync(join(ROOT, directory), join(DIST, directory), { recursive: true });
+const assetLinksPath = join(DIST, ".well-known", "assetlinks.json");
+const assetLinks = JSON.parse(readFileSync(assetLinksPath, "utf8"));
+if (!Array.isArray(assetLinks)) throw new Error(`${assetLinksPath} must be a JSON array`);
 for (const locale of LOCALES) {
   const directory = join(DIST, locale.path);
   mkdirSync(directory, { recursive: true });
