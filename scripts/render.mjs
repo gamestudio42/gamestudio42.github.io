@@ -51,7 +51,7 @@ function head(locale, title, description, { noindex = false } = {}) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#101310">
+  <meta name="theme-color" content="#050805">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">
   ${LOCALES.map((item) => `<link rel="alternate" hreflang="${item.id}" href="${SITE}${item.path}">`).join("\n  ")}
   <link rel="alternate" hreflang="x-default" href="${SITE}/">`}
@@ -59,18 +59,19 @@ function head(locale, title, description, { noindex = false } = {}) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${SITE}/og-image.jpg?v=2">
+  <meta property="og:image" content="${SITE}/og-image.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${SITE}/og-image.jpg?v=2">
+  <meta name="twitter:image" content="${SITE}/og-image.jpg?v=3">
   ${noindex ? "" : jsonLd(locale, title, description)}
-  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png?v=3" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
   <link rel="preload" href="/assets/fonts/space-grotesk.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/assets/fonts/DejaVuSansMono.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css">`;
 }
 
@@ -81,7 +82,7 @@ function languageNav(locale, t) {
 }
 
 function logo(home) {
-  return `<a class="brand" href="${home}" aria-label="Game Studio 42"><span class="brand-mark" aria-hidden="true"></span><span>GAME STUDIO <b>42</b><small>INDEPENDENT & OPEN SOURCE</small></span></a>`;
+  return `<a class="brand" href="${home}" aria-label="Game Studio 42"><span class="brand-mark" aria-hidden="true"></span><span>GAME STUDIO <b>42</b></span></a>`;
 }
 
 /** Platform ids come from game.platforms; unknown ids are ignored. snapStore stays the install URL. */
@@ -104,7 +105,7 @@ function card(game, lang, t, index, count) {
   const snapStore = safeUrl(game.snapStore);
   return `<article class="game-card game-${esc(game.name)}" id="game-${esc(game.name)}">
     <a class="game-image" href="${esc(game.play)}" aria-label="${esc(t.play)} — ${esc(game.title)}">
-      ${photo(game, t, { sizes: "(max-width: 700px) 100vw, 50vw" })}<span class="game-number">${String(index + 1).padStart(2, "0")}</span><span class="image-arrow">${diagonal}</span>
+      ${photo(game, t, { sizes: "(max-width: 700px) 100vw, 50vw" })}<span class="game-number">${String(index + 1).padStart(2, "0")}</span><span class="capture-name">${esc(game.title)}</span><span class="image-arrow">${diagonal}</span>
     </a>
     <div class="game-info"><div class="game-meta"><span>${esc(t.genres[game.genre] || game.genre)}</span>${platformLine(game, t)}</div>
     <div class="game-title"><h3><a href="${esc(game.play)}">${esc(game.title)}</a></h3><span aria-hidden="true">↗</span></div>
@@ -143,12 +144,10 @@ export function page(locale, games) {
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-worlds">${heroWorlds.map((game, index) => `<a class="world world-${index} world-${esc(game.name)}" href="${esc(game.play)}" aria-label="${t.play} — ${esc(game.title)}">${photo(game, t, { hero: true, sizes: index === 0 ? "(max-width: 800px) 90vw, 35vw" : "25vw" })}<span class="world-label"><small>0${index + 1}</small>${esc(game.title)}<span class="world-play">${esc(t.play)}</span> ${diagonal}</span></a>`).join("")}</div>
+      <div class="hero-worlds">${heroWorlds.map((game, index) => `<a class="world world-${index} world-${esc(game.name)}" href="${esc(game.play)}" aria-label="${t.play} — ${esc(game.title)}">${photo(game, t, { hero: true, sizes: index === 0 ? "(max-width: 800px) 90vw, 35vw" : "25vw" })}<span class="world-label">${esc(game.title)}</span></a>`).join("")}</div>
       <div class="container hero-content">
-        <p class="eyebrow"><span class="status-dot"></span>${t.eyebrow}</p>
-        <h1 id="hero-title">${t.heroLine1}<br><span>${t.heroLine2}<br>${t.heroLine3}</span></h1>
-        <p class="hero-intro">${t.intro}</p>
-        <div class="hero-actions"><a class="button button-primary" href="#games">${t.explore}${arrow}</a><a class="text-link" href="#open-source">${t.buildWithUs}${diagonal}</a></div>
+        <h1 id="hero-title">${esc(t.heroLine1)}<span>${esc(t.heroLine2)}</span>${esc(t.heroLine3)}</h1>
+        <div class="hero-actions"><a class="button button-primary" href="#games">${esc(t.explore)}${arrow}</a></div>
       </div>
       <div class="container hero-bottom"><a href="#games">↓<span>${t.scroll}</span></a><span class="capture-label"><i></i>${t.screenshot}</span></div>
     </section>
@@ -161,7 +160,7 @@ export function page(locale, games) {
     </section>
     ${oasis ? `<section class="oasis-feature" id="oasis" aria-labelledby="oasis-title">
       <div class="oasis-image">${photo(oasis, t, { sizes: "(max-width: 900px) 100vw, 55vw" })}<span class="oasis-image-label">${t.screenshot} / URBE OASIS</span></div>
-      <div class="container oasis-content"><p class="eyebrow">${t.oasisLabel}</p><span class="oasis-wordmark">URBE <b>OASIS</b></span><h2 id="oasis-title">${t.oasisLine1}<br><em>${t.oasisLine2}</em></h2><p>${t.oasisIntro}</p><ul>${t.oasisFeatures.map((feature) => `<li>${feature}</li>`).join("")}</ul><a class="button button-sand" href="${esc(oasis.play)}">${t.oasisPlay}${arrow}</a><a class="text-link oasis-code" href="${esc(oasis.code)}">${t.code}${codeIcon}</a></div>
+      <div class="container oasis-content"><p class="eyebrow">${t.oasisLabel}</p><span class="oasis-wordmark">URBE <b>OASIS</b></span><h2 id="oasis-title">${t.oasisLine1}<br><em>${t.oasisLine2}</em></h2><p>${t.oasisIntro}</p><ul>${t.oasisFeatures.map((feature) => `<li>${feature}</li>`).join("")}</ul><a class="button button-primary" href="${esc(oasis.play)}">${t.oasisPlay}${arrow}</a><a class="text-link oasis-code" href="${esc(oasis.code)}">${t.code}${codeIcon}</a></div>
       <div class="container oasis-caption"><span>${t.oasisCaption}</span><span>03 / GS42</span></div>
     </section>` : ""}
     <section class="studio section container" id="studio" aria-labelledby="studio-title"><p class="eyebrow">${t.studioLabel}</p><div class="studio-layout"><div class="studio-intro"><h2 id="studio-title">${lines(t.studioTitle)}</h2><p>${t.studioIntro}</p><div class="studio-people"><h3>${t.studioPeopleTitle}</h3><p>${t.studioPeople}</p></div><a class="text-link" href="https://github.com/gamestudio42">${t.github}${diagonal}</a><div class="studio-monogram" aria-hidden="true">42<span>ALWAYS<br>EXPLORING.</span></div></div><ol class="studio-values">${t.values.map(([title, body], i) => `<li><span class="value-number">0${i + 1}</span><div><h3>${title}</h3><p>${body}</p></div></li>`).join("")}</ol></div></section>
