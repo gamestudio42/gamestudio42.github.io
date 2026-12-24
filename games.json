@@ -227,6 +227,35 @@
     "pushedAt": "2026-11-24T10:53:09Z"
   },
   {
+    "name": "bunnycraft-together",
+    "default_branch": "main",
+    "title": "BunnyCraft Together",
+    "tagline": {
+      "en": "Paint, build, and play with a bunny. Two people, one link. No monsters.",
+      "pt": "Pinte, construa e brinque com um coelhinho. Duas pessoas, um link. Sem monstros.",
+      "es": "Pinta, construye y juega con un conejito. Dos personas, un enlace. Sin monstruos.",
+      "fr": "Peins, construis et joue avec un lapin. Deux personnes, un lien. Sans monstres.",
+      "de": "Male, baue und spiel mit einem Häschen. Zwei Personen, ein Link. Ohne Monster."
+    },
+    "cover": "https://raw.githubusercontent.com/gamestudio42/bunnycraft-together/main/docs/readme/aventura.png",
+    "genre": "voxel-sandbox",
+    "tech": [
+      "TypeScript",
+      "three.js",
+      "Vite"
+    ],
+    "order": 3,
+    "play": "https://gamestudio42.github.io/bunnycraft-together/",
+    "code": "https://github.com/gamestudio42/bunnycraft-together",
+    "fork": "https://github.com/gamestudio42/bunnycraft-together/fork",
+    "discussions": "https://github.com/gamestudio42/bunnycraft-together/discussions",
+    "commits": "https://github.com/gamestudio42/bunnycraft-together/commits",
+    "atom": "https://github.com/gamestudio42/bunnycraft-together/releases.atom",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-16T02:26:07Z"
+  },
+  {
     "name": "mineboss",
     "title": "MineBoss",
     "tagline": {
@@ -409,6 +438,36 @@
     "pushedAt": "2026-11-25T19:51:05Z"
   },
   {
+    "name": "brasas",
+    "default_branch": "main",
+    "title": "BRasas",
+    "tagline": {
+      "en": "Fly an old crop duster over the Brazilian Cerrado, 1986.",
+      "pt": "Pilote um velho avião agrícola sobre o Cerrado, 1986.",
+      "es": "Pilota un viejo avión fumigador sobre el Cerrado brasileño, 1986.",
+      "fr": "Pilotez un vieil avion d'épandage au-dessus du Cerrado brésilien, 1986.",
+      "de": "Fliege einen alten Agrarflieger über den brasilianischen Cerrado, 1986."
+    },
+    "cover": "https://raw.githubusercontent.com/gamestudio42/brasas/main/docs/screenshots/cover.jpg",
+    "genre": "flight",
+    "tech": [
+      "TypeScript",
+      "Three.js",
+      "Web Audio",
+      "Web Worker"
+    ],
+    "order": 7,
+    "play": "https://gamestudio42.github.io/brasas/",
+    "code": "https://github.com/gamestudio42/brasas",
+    "fork": "https://github.com/gamestudio42/brasas/fork",
+    "discussions": "https://github.com/gamestudio42/brasas/discussions",
+    "commits": "https://github.com/gamestudio42/brasas/commits",
+    "atom": "https://github.com/gamestudio42/brasas/releases.atom",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-20T02:08:39Z"
+  },
+  {
     "name": "void-dominion",
     "title": "Void Dominion",
     "tagline": {
@@ -444,6 +503,32 @@
     "pushedAt": "2026-12-02T01:34:21Z"
   },
   {
+    "name": "3vias",
+    "default_branch": "main",
+    "title": "Três Vias",
+    "tagline": {
+      "en": "Run a highway patrol post in 1990s Brazil.",
+      "pt": "Comande um posto da patrulha rodoviária no Brasil dos anos 90."
+    },
+    "cover": "https://raw.githubusercontent.com/gamestudio42/3vias/main/docs/screenshots/cover.jpg",
+    "genre": "management-sim",
+    "tech": [
+      "TypeScript",
+      "Three.js",
+      "Web Audio"
+    ],
+    "order": 8,
+    "play": "https://gamestudio42.github.io/3vias/",
+    "code": "https://github.com/gamestudio42/3vias",
+    "fork": "https://github.com/gamestudio42/3vias/fork",
+    "discussions": "https://github.com/gamestudio42/3vias/discussions",
+    "commits": "https://github.com/gamestudio42/3vias/commits",
+    "atom": "https://github.com/gamestudio42/3vias/releases.atom",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-22T22:54:26Z"
+  },
+  {
     "name": "afterfall",
     "title": "Afterfall",
     "tagline": {
@@ -476,7 +561,33 @@
     "discussions": "https://github.com/gamestudio42/afterfall/discussions",
     "stars": 1,
     "forks": 0,
-    "pushedAt": "2026-12-17T02:51:05Z"
+    "pushedAt": "2026-12-24T20:11:17Z"
+  },
+  {
+    "name": "wakalaki",
+    "default_branch": "main",
+    "title": "WAKALAKI",
+    "tagline": {
+      "en": "Carry people and cargo along an Amazon river that never stays the same.",
+      "pt": "Leve gente e carga por um rio amazônico que nunca é o mesmo. A vida é o rio."
+    },
+    "cover": "https://raw.githubusercontent.com/gamestudio42/wakalaki/main/docs/screenshots/cover.jpg",
+    "genre": "simulation",
+    "tech": [
+      "JavaScript",
+      "Three.js",
+      "Web Audio"
+    ],
+    "order": 9,
+    "play": "https://gamestudio42.github.io/wakalaki/",
+    "code": "https://github.com/gamestudio42/wakalaki",
+    "fork": "https://github.com/gamestudio42/wakalaki/fork",
+    "discussions": "https://github.com/gamestudio42/wakalaki/discussions",
+    "commits": "https://github.com/gamestudio42/wakalaki/commits",
+    "atom": "https://github.com/gamestudio42/wakalaki/releases.atom",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-23T20:52:23Z"
   },
   {
     "name": "gamestudio-kids",
@@ -506,5 +617,31 @@
     "stars": 0,
     "forks": 0,
     "pushedAt": "2026-12-16T02:03:21Z"
+  },
+  {
+    "name": "retomada",
+    "default_branch": "main",
+    "title": "Retomada",
+    "tagline": {
+      "en": "Fly the helicopter, find the illegal mine and command the teams, over the Amazon forest.",
+      "pt": "Pilote o helicóptero, ache o garimpo e comande as equipes, sobre a floresta amazônica."
+    },
+    "cover": "https://raw.githubusercontent.com/gamestudio42/retomada/main/docs/screenshots/cover.jpg",
+    "genre": "flight",
+    "tech": [
+      "JavaScript",
+      "Three.js",
+      "Web Audio"
+    ],
+    "order": 10,
+    "play": "https://gamestudio42.github.io/retomada/",
+    "code": "https://github.com/gamestudio42/retomada",
+    "fork": "https://github.com/gamestudio42/retomada/fork",
+    "discussions": "https://github.com/gamestudio42/retomada/discussions",
+    "commits": "https://github.com/gamestudio42/retomada/commits",
+    "atom": "https://github.com/gamestudio42/retomada/releases.atom",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-24T19:07:40Z"
   }
 ]
