@@ -108,7 +108,8 @@
     "default_branch": "main",
     "platforms": [
       "browser"
-    ]
+    ],
+    "hidden": true
   },
   {
     "name": "urbe-oasis",
