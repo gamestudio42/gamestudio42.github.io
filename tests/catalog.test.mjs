@@ -10,7 +10,7 @@ const quiet = () => {};
 
 test("offline build includes Oasis and every existing catalog entry without requests", async () => {
   const games = await collectGames({ curated, offline: true, request: () => assert.fail("offline request") });
-  assert.deepEqual(games.map((game) => game.name), ["plot42", "vazante", "sitio", "urbe-oasis", "neo-urbe", "urbe", "mineboss", "dead-sector", "void-frontier", "void-dominion", "afterfall"]);
+  assert.deepEqual(games.map((game) => game.name), ["plot42", "vazante", "sitio", "urbe-oasis", "neo-urbe", "urbe", "mineboss", "dead-sector", "void-frontier", "void-dominion", "afterfall", "porco", "mata-fechada", "wakalaki", "paiol", "retomada"]);
   assert.equal(games.find((game) => game.name === "urbe-oasis").play, "https://gamestudio42.github.io/urbe-oasis/");
 });
 
@@ -72,14 +72,13 @@ test("every locale contains the full portfolio, valid anchors and SEO alternates
     const html = page(locale, curated);
     assert.ok(html.includes(`<html lang="${locale.htmlLang}">`));
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
-    assert.equal((html.match(/<article /g) || []).length, curated.length - 1);
+    assert.equal((html.match(/<article /g) || []).length, curated.filter((game) => !game.hidden).length - 1);
     assert.equal((html.match(/rel="alternate"/g) || []).length, 6);
     assert.ok(html.includes('id="oasis"'));
     assert.ok(html.includes('id="game-vazante"'));
-    assert.ok(html.includes('id="game-sitio"'));
+    assert.ok(!html.includes("Sítio") && !html.includes("sitio/") && !html.includes('"name":"sitio"'));
     assert.ok(html.includes('id="game-void-dominion"'));
     assert.ok(html.includes('id="game-afterfall"'));
-    assert.ok(html.includes(COPY[locale.id].genres["farm-management"]));
     assert.ok(html.includes(COPY[locale.id].genres["real-time-tactics"]));
     assert.ok(html.includes(COPY[locale.id].genres["real-time-strategy"]));
     assert.ok(html.includes(COPY[locale.id].genres["colony-builder"]));
@@ -127,6 +126,22 @@ test("bundled covers and their responsive variants exist", () => {
   for (const game of curated) {
     for (const path of [game.cover, game.coverSmall]) assert.ok(existsSync(new URL(`..${path}`, import.meta.url)), path);
   }
+});
+
+test("the latest games are grouped first, with one banner and no source link for closed games", () => {
+  for (const locale of LOCALES) {
+    const html = page(locale, curated);
+    const group = html.match(/<section class="featured-group"[\s\S]*?<\/section>/)[0];
+    assert.deepEqual([...group.matchAll(/id="game-([^"]+)"/g)].map((match) => match[1]), ["porco", "mata-fechada", "wakalaki", "paiol", "retomada"]);
+    assert.equal((html.match(/featured-banner/g) || []).length, 1);
+    assert.ok(group.includes(COPY[locale.id].latestGames));
+    const porco = group.match(/<article [^>]*id="game-porco"[\s\S]*?<\/article>/)[0];
+    assert.ok(!porco.includes("code-link"));
+    assert.ok(!html.includes('<option value="porco"'));
+    for (const game of curated.filter((item) => item.featured)) assert.ok(COPY[locale.id].genres[game.genre], game.genre);
+  }
+  const withoutGroup = page(LOCALES[0], curated.filter((game) => !game.featured));
+  assert.ok(!withoutGroup.includes("featured-group"));
 });
 
 test("404 has recovery links for all five languages and is not indexed", () => {

@@ -100,30 +100,36 @@ function platformLine(game, t) {
   return `<span class="platform"><i></i>${ids.map((id) => esc(labels[id])).join('<span class="platform-sep" aria-hidden="true"> · </span>')}</span>`;
 }
 
-function card(game, lang, t, index, count) {
+function card(game, lang, t, index, { banner = false } = {}) {
   const snapStore = safeUrl(game.snapStore);
-  return `<article class="game-card game-${esc(game.name)}" id="game-${esc(game.name)}">
+  return `<article class="game-card${banner ? " featured-banner" : ""} game-${esc(game.name)}" id="game-${esc(game.name)}">
     <a class="game-image" href="${esc(game.play)}" aria-label="${esc(t.play)} — ${esc(game.title)}">
-      ${photo(game, t, { sizes: "(max-width: 700px) 100vw, 50vw" })}<span class="game-number">${String(index + 1).padStart(2, "0")}</span><span class="image-arrow">${diagonal}</span>
+      ${photo(game, t, { sizes: banner ? "100vw" : "(max-width: 700px) 100vw, 50vw" })}<span class="game-number">${String(index + 1).padStart(2, "0")}</span><span class="image-arrow">${diagonal}</span>
     </a>
     <div class="game-info"><div class="game-meta"><span>${esc(t.genres[game.genre] || game.genre)}</span>${platformLine(game, t)}</div>
     <div class="game-title"><h3><a href="${esc(game.play)}">${esc(game.title)}</a></h3><span aria-hidden="true">↗</span></div>
     <p>${esc(game.description?.[lang] || game.tagline[lang] || game.tagline.en || "")}</p>
     <div class="card-actions"><a class="text-link play-link" href="${esc(game.play)}" aria-label="${esc(t.play)} — ${esc(game.title)}">${esc(t.play)} ${arrow}</a>
-      <a class="code-link" href="${esc(game.code)}" aria-label="${esc(t.code)} — ${esc(game.title)}">${codeIcon}${esc(t.code)}</a>
+      ${game.closedSource ? "" : `<a class="code-link" href="${esc(game.code)}" aria-label="${esc(t.code)} — ${esc(game.title)}">${codeIcon}${esc(t.code)}</a>`}
       <button hidden class="icon-button share-button" type="button" data-share="${esc(game.name)}" aria-haspopup="dialog" aria-controls="share-dialog" title="${esc(t.share)}" aria-label="${esc(t.share)} — ${esc(game.title)}">${shareIcon}</button>
     </div>
     ${snapStore ? `<div class="store-actions"><span>${esc(t.installLinux)}</span><a class="snap-store-link" href="${esc(snapStore)}" aria-label="${esc(t.snapStoreLabel.replace("{title}", game.title))}"><img src="https://snapcraft.io/en/dark/install.svg" width="182" height="56" alt="Get it from the Snap Store" loading="lazy" decoding="async"></a></div>` : ""}</div>
   </article>`;
 }
 
-export function page(locale, games) {
+export function page(locale, catalog) {
+  const games = catalog.filter((game) => !game.hidden);
   const lang = locale.id;
   const t = COPY[lang];
   const find = (name) => games.find((game) => game.name === name);
   const oasis = find("urbe-oasis");
   const plot = find("plot42");
   const playable = games.filter((game) => game.name !== "plot42");
+  // games.json marks the featured group: one "banner" and any number of "card".
+  const banner = playable.find((game) => game.featured === "banner");
+  const featured = playable.filter((game) => game.featured && game !== banner);
+  const others = playable.filter((game) => !game.featured);
+  const position = (game) => [banner, ...featured, ...others].filter(Boolean).indexOf(game);
   const worlds = [oasis, find("neo-urbe"), find("urbe")].filter(Boolean);
   const heroWorlds = [oasis, find("neo-urbe"), find("vazante")].filter(Boolean);
   const first = worlds[0] || playable[0];
@@ -156,7 +162,10 @@ export function page(locale, games) {
     <section class="collection section container" id="games" aria-labelledby="collection-title">
       <div class="section-top"><p class="eyebrow">${t.collectionLabel}</p><span class="section-counter">[ ${String(playable.length).padStart(2, "0")} ]</span></div>
       <div class="section-heading"><h2 id="collection-title">${lines(t.collectionTitle)}</h2><div><p>${t.collectionIntro}</p><a class="text-link random-link" data-random href="${esc(first.play)}"><span aria-hidden="true">⤨</span>${t.surprise}${arrow}</a></div></div>
-      <div class="games-grid">${playable.map((game, index) => card(game, lang, t, index, playable.length)).join("\n")}</div>
+      ${banner || featured.length ? `<section class="featured-group" aria-labelledby="featured-title"><h3 class="featured-title" id="featured-title">${esc(t.latestGames)}</h3>
+      ${banner ? card(banner, lang, t, position(banner), { banner: true }) : ""}
+      <div class="games-grid">${featured.map((game) => card(game, lang, t, position(game))).join("\n")}</div></section>` : ""}
+      <div class="games-grid">${others.map((game) => card(game, lang, t, position(game))).join("\n")}</div>
       ${plot ? `<a class="collection-banner" href="${esc(plot.play)}"><span class="plot-symbol" aria-hidden="true">42<span>LAB</span></span><div><span class="eyebrow">PLOT 42 / ${esc(t.genres.collection)}</span><h3>${t.collectionMore}</h3><p>${t.plotIntro}</p></div><span class="text-link">${t.plotAction}${diagonal}</span></a>` : ""}
     </section>
     ${oasis ? `<section class="oasis-feature" id="oasis" aria-labelledby="oasis-title">
@@ -187,7 +196,7 @@ export function page(locale, games) {
     </section>
     <section class="source-section" id="open-source" aria-labelledby="source-title"><div class="container source-layout"><div><p class="eyebrow">${t.sourceLabel}</p><h2 id="source-title">${lines(t.sourceTitle)}</h2><p class="source-intro">${t.sourceIntro}</p><a class="text-link source-repo" href="${esc(first.code)}">${githubIcon}${t.repo}${diagonal}</a><a class="text-link source-issues" href="${esc(first.code)}/issues">${t.contribute}${arrow}</a></div>
       <div class="terminal"><div class="terminal-bar"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>~/gamestudio42</span><span class="terminal-shell">bash</span></div>
-        <div class="terminal-project"><span class="terminal-repo-name">${esc(first.title)}</span><label class="repo-picker" hidden>${t.chooseRepo}<select id="repo-select">${[first, ...games.filter(game => game.name !== first.name)].map((game) => `<option value="${esc(game.name)}">${esc(game.title)}</option>`).join("")}</select></label><button hidden class="icon-button command-copy" type="button" data-copy-commands data-copied="${t.commandsCopied}" data-copy-failed="${t.commandsFailed}" aria-label="${t.copyCommands}">${copyIcon}</button></div>
+        <div class="terminal-project"><span class="terminal-repo-name">${esc(first.title)}</span><label class="repo-picker" hidden>${t.chooseRepo}<select id="repo-select">${[first, ...games.filter(game => game.name !== first.name && !game.closedSource)].map((game) => `<option value="${esc(game.name)}">${esc(game.title)}</option>`).join("")}</select></label><button hidden class="icon-button command-copy" type="button" data-copy-commands data-copied="${t.commandsCopied}" data-copy-failed="${t.commandsFailed}" aria-label="${t.copyCommands}">${copyIcon}</button></div>
         <pre id="clone-commands"><code>git clone ${esc(first.code)}.git
 cd ${esc(first.name)}</code></pre><div class="terminal-guide"><a class="project-guide" href="${esc(first.code)}#readme">${t.projectGuide}${diagonal}</a><p class="dev-note">${t.devNote}</p></div><div class="terminal-footer"><span class="status-dot"></span><a class="project-license" href="${esc(first.code)}/blob/${esc(first.default_branch || "main")}/LICENSE">${t.projectLicense}</a><span>↗ OPEN SOURCE</span></div></div>
     </div></section>
