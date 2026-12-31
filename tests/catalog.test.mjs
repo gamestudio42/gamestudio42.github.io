@@ -72,14 +72,13 @@ test("every locale contains the full portfolio, valid anchors and SEO alternates
     const html = page(locale, curated);
     assert.ok(html.includes(`<html lang="${locale.htmlLang}">`));
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
-    assert.equal((html.match(/<article /g) || []).length, curated.length - 1);
+    assert.equal((html.match(/<article /g) || []).length, curated.filter((game) => !game.hidden).length - 1);
     assert.equal((html.match(/rel="alternate"/g) || []).length, 6);
     assert.ok(html.includes('id="oasis"'));
     assert.ok(html.includes('id="game-vazante"'));
-    assert.ok(html.includes('id="game-sitio"'));
+    assert.ok(!html.includes("Sítio") && !html.includes("sitio/") && !html.includes('"name":"sitio"'));
     assert.ok(html.includes('id="game-void-dominion"'));
     assert.ok(html.includes('id="game-afterfall"'));
-    assert.ok(html.includes(COPY[locale.id].genres["farm-management"]));
     assert.ok(html.includes(COPY[locale.id].genres["real-time-tactics"]));
     assert.ok(html.includes(COPY[locale.id].genres["real-time-strategy"]));
     assert.ok(html.includes(COPY[locale.id].genres["colony-builder"]));

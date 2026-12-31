@@ -9,7 +9,7 @@ export const LOCALES = [
 export const COPY = {
   en: {
     title: "Game Studio 42 — Open-source games. Play anywhere.",
-    description: "Discover Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, Sítio, Dead Sector and Void Frontier. Independent open-source games for browser, desktop and beyond — play many in one click, and make them your own.",
+    description: "Discover Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, PORCO, Dead Sector and Void Frontier. Independent open-source games for browser, desktop and beyond — play many in one click, and make them your own.",
     skip: "Skip to content", navigation: "Main navigation", languages: "Choose your language", menu: "Menu",
     communityNav: "Community", supportNav: "Support & services",
     games: "The games", studio: "The studio", source: "Open source", github: "Find us on GitHub",
@@ -88,7 +88,7 @@ export const COPY = {
   },
   pt: {
     title: "Game Studio 42 — Jogos open source. Jogue em qualquer lugar.",
-    description: "Conheça Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, Sítio, Dead Sector e Void Frontier. Jogos independentes de código aberto para navegador, desktop e além — muitos em um clique, para você transformar do seu jeito.",
+    description: "Conheça Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, PORCO, Dead Sector e Void Frontier. Jogos independentes de código aberto para navegador, desktop e além — muitos em um clique, para você transformar do seu jeito.",
     skip: "Pular para o conteúdo", navigation: "Navegação principal", languages: "Escolha seu idioma", menu: "Menu",
     communityNav: "Comunidade", supportNav: "Apoio e serviços",
     games: "Jogos", studio: "Estúdio", source: "Código aberto", github: "Encontre a gente no GitHub",
@@ -167,7 +167,7 @@ export const COPY = {
   },
   es: {
     title: "Game Studio 42 — Juegos open source. Juega en cualquier lugar.",
-    description: "Descubre Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, Sítio, Dead Sector y Void Frontier. Juegos independientes de código abierto para navegador, escritorio y más — muchos en un clic, para hacerlos tuyos.",
+    description: "Descubre Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, PORCO, Dead Sector y Void Frontier. Juegos independientes de código abierto para navegador, escritorio y más — muchos en un clic, para hacerlos tuyos.",
     skip: "Saltar al contenido", navigation: "Navegación principal", languages: "Elige tu idioma", menu: "Menú",
     communityNav: "Comunidad", supportNav: "Apoyo y servicios",
     games: "Los juegos", studio: "El estudio", source: "Código abierto", github: "Encuéntranos en GitHub",
@@ -246,7 +246,7 @@ export const COPY = {
   },
   fr: {
     title: "Game Studio 42 — Jeux open source. Jouez partout.",
-    description: "Découvrez Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, Sítio, Dead Sector et Void Frontier. Des jeux indépendants open source pour navigateur, bureau et au-delà — beaucoup en un clic, à réinventer.",
+    description: "Découvrez Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, PORCO, Dead Sector et Void Frontier. Des jeux indépendants open source pour navigateur, bureau et au-delà — beaucoup en un clic, à réinventer.",
     skip: "Aller au contenu", navigation: "Navigation principale", languages: "Choisir votre langue", menu: "Menu",
     communityNav: "Communauté", supportNav: "Soutien et services",
     games: "Les jeux", studio: "Le studio", source: "Open source", github: "Retrouvez-nous sur GitHub",
@@ -325,7 +325,7 @@ export const COPY = {
   },
   de: {
     title: "Game Studio 42 — Open-Source-Spiele. Spiele überall.",
-    description: "Entdecke Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, Sítio, Dead Sector und Void Frontier. Unabhängige Open-Source-Spiele für Browser, Desktop und darüber hinaus — viele mit einem Klick, zum Spielen und Weiterentwickeln.",
+    description: "Entdecke Urbe, Neo Urbe, Urbe Oasis, MineBoss, Vazante, PORCO, Dead Sector und Void Frontier. Unabhängige Open-Source-Spiele für Browser, Desktop und darüber hinaus — viele mit einem Klick, zum Spielen und Weiterentwickeln.",
     skip: "Zum Inhalt springen", navigation: "Hauptnavigation", languages: "Sprache auswählen", menu: "Menü",
     communityNav: "Community", supportNav: "Unterstützung & Leistungen",
     games: "Die Spiele", studio: "Das Studio", source: "Open Source", github: "Finde uns auf GitHub",

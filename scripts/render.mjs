@@ -117,7 +117,8 @@ function card(game, lang, t, index, { banner = false } = {}) {
   </article>`;
 }
 
-export function page(locale, games) {
+export function page(locale, catalog) {
+  const games = catalog.filter((game) => !game.hidden);
   const lang = locale.id;
   const t = COPY[lang];
   const find = (name) => games.find((game) => game.name === name);

@@ -84,7 +84,8 @@ de largura. Não use arte conceitual como se fosse gameplay.
 
 O grupo "Últimos jogos" vem do campo `featured` em `data/games.json`: `"banner"` para o
 jogo em destaque (um só) e `"card"` para os outros. `closedSource: true` tira o link do
-código-fonte e a opção de clonar.
+código-fonte e a opção de clonar. `hidden: true` tira o jogo da página sem mexer no jogo
+nem no repositório dele.
 
 Plataformas por jogo são data-driven em `platforms` (ids conhecidos: `browser`,
 `snap`, `godot`, `mobile-soon`). Só marque o que for verificável. Para Linux na

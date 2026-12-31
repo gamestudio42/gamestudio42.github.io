@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-const curated = JSON.parse(readFileSync(new URL('../data/games.json', import.meta.url), 'utf8'));
+const curated = JSON.parse(readFileSync(new URL('../data/games.json', import.meta.url), 'utf8')).filter(game => !game.hidden);
 import { COPY } from '../scripts/content.mjs';
 
 for (const locale of ['en', 'pt', 'es', 'fr', 'de']) {
@@ -9,7 +9,8 @@ for (const locale of ['en', 'pt', 'es', 'fr', 'de']) {
     await page.evaluate(() => document.fonts.ready);
     const cards = page.locator('.game-card');
     await expect(cards).toHaveCount(curated.length - 1);
-    const actions = await page.locator('.games-grid .game-card .card-actions').evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+    // The first card of an odd grid is wide and has no pair.
+    const actions = await page.locator('.games-grid > .game-card:not(:first-child:nth-last-child(odd)) .card-actions').evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
     if (testInfo.project.name === 'desktop') {
       for (let i = 0; i < actions.length; i += 2) expect(Math.abs(actions[i] - actions[i + 1])).toBeLessThan(1);
     }
@@ -17,8 +18,8 @@ for (const locale of ['en', 'pt', 'es', 'fr', 'de']) {
     await expect(page.locator('.snap-store-link[href="https://snapcraft.io/vazante"]')).toHaveCount(1);
     await expect(page.locator('.snap-store-link')).toHaveCount(curated.filter((game) => game.snapStore).length);
     await expect(page.locator('#game-neo-urbe .platform')).toContainText(COPY[locale].platformLabels.snap);
-    await expect(page.locator('#game-sitio .platform')).toContainText(COPY[locale].platformLabels.browser);
-    await expect(page.locator('#game-sitio .platform')).not.toContainText(COPY[locale].platformLabels.snap);
+    await expect(page.locator('#game-paiol .platform')).toContainText(COPY[locale].platformLabels.browser);
+    await expect(page.locator('#game-paiol .platform')).not.toContainText(COPY[locale].platformLabels.snap);
     await page.locator('#games').scrollIntoViewIfNeeded();
     await testInfo.attach(`catalog-${locale}`, { body: await page.screenshot(), contentType: 'image/png' });
     for (const name of ['dead-sector', 'void-frontier', 'void-dominion', 'afterfall']) {
@@ -50,7 +51,7 @@ for (const locale of ['en', 'pt', 'es', 'fr', 'de']) {
         if (network === 'X') expect(intent.searchParams.get('url')).toBe(url);
         await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
       }
-      if (title === 'Sítio') {
+      if (title === 'Paiol') {
         const path = testInfo.outputPath(`sharing-${locale}.png`);
         await page.screenshot({ path });
         await testInfo.attach(`sharing-${locale}`, { path, contentType: 'image/png' });
@@ -148,7 +149,7 @@ test('sharing copies the current game, retains manual fallback and contains keyb
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }));
   await page.goto('/pt/');
-  const trigger = page.getByRole('button', { name: 'Compartilhar jogo — Sítio', exact: true });
+  const trigger = page.getByRole('button', { name: 'Compartilhar jogo — Paiol', exact: true });
   await trigger.focus();
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
@@ -161,13 +162,13 @@ test('sharing copies the current game, retains manual fallback and contains keyb
   }
   await copy.click();
   await expect(dialog.getByRole('status')).toHaveText('Link copiado');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://gamestudio42.github.io/sitio/');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('https://gamestudio42.github.io/paiol/');
   await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('denied'); }; });
   await copy.click();
   await expect(dialog.getByRole('status')).toHaveText('Não foi possível copiar. Copie o link diretamente.');
   await dialog.getByLabel('Link do jogo', { exact: true }).click();
   await page.keyboard.press('ControlOrMeta+A');
-  expect(await dialog.locator('input').evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd))).toBe('https://gamestudio42.github.io/sitio/');
+  expect(await dialog.locator('input').evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd))).toBe('https://gamestudio42.github.io/paiol/');
   await dialog.getByRole('button', { name: 'Fechar', exact: true }).click();
   await expect(trigger).toBeFocused();
   await page.getByRole('button', { name: 'Compartilhar jogo — Vazante', exact: true }).click();
@@ -187,11 +188,11 @@ test('native sharing receives the game and handles cancellation and failure', as
     } });
   });
   await page.goto('/pt/');
-  await page.getByRole('button', { name: 'Compartilhar jogo — Sítio', exact: true }).click();
+  await page.getByRole('button', { name: 'Compartilhar jogo — Paiol', exact: true }).click();
   const dialog = page.getByRole('dialog');
   const native = dialog.getByRole('button', { name: 'Mais aplicativos' });
   await native.click();
-  expect(await page.evaluate(() => window.nativeCalls)).toEqual([{ title: 'Sítio', text: 'Jogue Sítio, da Game Studio 42.', url: 'https://gamestudio42.github.io/sitio/' }]);
+  expect(await page.evaluate(() => window.nativeCalls)).toEqual([{ title: 'Paiol', text: 'Jogue Paiol, da Game Studio 42.', url: 'https://gamestudio42.github.io/paiol/' }]);
   await page.evaluate(() => { window.shareResult = 'AbortError'; });
   await native.click();
   await expect(dialog.getByRole('status')).toBeEmpty();
