@@ -643,5 +643,31 @@
     "stars": 0,
     "forks": 0,
     "pushedAt": "2026-12-25T04:08:26Z"
+  },
+  {
+    "name": "porco",
+    "default_branch": "main",
+    "title": "PORCO",
+    "tagline": {
+      "en": "An old man, a pig and the rain.",
+      "pt": "Um velho, uma porca e a chuva."
+    },
+    "cover": "https://raw.githubusercontent.com/gamestudio42/porco/main/docs/screenshots/cover.jpg",
+    "genre": "adventure",
+    "tech": [
+      "JavaScript",
+      "Three.js",
+      "Web Audio"
+    ],
+    "order": 11,
+    "play": "https://gamestudio42.github.io/porco/",
+    "code": "https://github.com/gamestudio42/porco",
+    "fork": "https://github.com/gamestudio42/porco/fork",
+    "discussions": "https://github.com/gamestudio42/porco/discussions",
+    "commits": "https://github.com/gamestudio42/porco/commits",
+    "atom": "https://github.com/gamestudio42/porco/releases.atom",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-31T15:10:02Z"
   }
 ]
