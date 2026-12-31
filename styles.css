@@ -613,3 +613,17 @@ body:has(.share-dialog[open]) { overflow: hidden; }
 @media (max-width: 700px) {
   .share-dialog { margin-block: auto 16px; padding: 24px; }
 }
+
+/* Latest games: a wide banner over a pair grid. */
+.featured-group { margin-bottom: 72px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.featured-title { margin-bottom: 28px; font-size: 28px; }
+.featured-banner { margin-bottom: 56px; }
+.featured-banner .game-image { aspect-ratio: 2 / 1; }
+.featured-banner .game-title h3 { font-size: clamp(40px, 5vw, 68px); }
+.featured-banner .game-info > p { min-height: 0; font-size: 18px; }
+.featured-banner .share-button { margin-left: auto; }
+@media (max-width: 520px) {
+  .featured-group { margin-bottom: 44px; }
+  .featured-banner { margin-bottom: 40px; }
+  .featured-banner .game-info > p { font-size: 15px; }
+}

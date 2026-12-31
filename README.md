@@ -82,6 +82,10 @@ metadados verificados, links e screenshots locais. `coverWidth` e `coverHeight`
 representam as dimensões reais da imagem `-full.webp`; `coverSmall` tem 800 px
 de largura. Não use arte conceitual como se fosse gameplay.
 
+O grupo "Últimos jogos" vem do campo `featured` em `data/games.json`: `"banner"` para o
+jogo em destaque (um só) e `"card"` para os outros. `closedSource: true` tira o link do
+código-fonte e a opção de clonar.
+
 Plataformas por jogo são data-driven em `platforms` (ids conhecidos: `browser`,
 `snap`, `godot`, `mobile-soon`). Só marque o que for verificável. Para Linux na
 Snap Store, inclua também `snapStore` com a URL pública do listing (por exemplo

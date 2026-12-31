@@ -47,4 +47,9 @@ na cena. `-full.webp` em 1200 × 750; `-800.webp` em 800 × 500.
   com a base inicial e engenheiros. Visuais gerados pelo código do jogo
   (AGPL-3.0-or-later).
 
+## Porco, Mata Fechada, WAKALAKI, Paiol e Retomada (31/12/2026)
+
+- `porco-*.webp`: captura real da abertura do jogo, 1600 × 800. © Game Studio 42, todos os direitos reservados.
+- `mata-fechada-*`, `wakalaki-*`, `paiol-*` e `retomada-*.webp`: `docs/screenshots/cover.jpg` de cada repositório, sob a licença indicada nele.
+
 A licença MIT do site não substitui as licenças das imagens e dos jogos de origem.

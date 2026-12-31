@@ -9,7 +9,7 @@ for (const locale of ['en', 'pt', 'es', 'fr', 'de']) {
     await page.evaluate(() => document.fonts.ready);
     const cards = page.locator('.game-card');
     await expect(cards).toHaveCount(curated.length - 1);
-    const actions = await page.locator('.game-card .card-actions').evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+    const actions = await page.locator('.games-grid .game-card .card-actions').evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
     if (testInfo.project.name === 'desktop') {
       for (let i = 0; i < actions.length; i += 2) expect(Math.abs(actions[i] - actions[i + 1])).toBeLessThan(1);
     }
@@ -60,8 +60,8 @@ for (const locale of ['en', 'pt', 'es', 'fr', 'de']) {
       await expect(trigger).toBeFocused();
     }
     const select = page.locator('#repo-select');
-    await expect(select.locator('option')).toHaveCount(curated.length);
-    for (const [name, branch] of curated.map(game => [game.name, game.default_branch])) {
+    await expect(select.locator('option')).toHaveCount(curated.filter(game => !game.closedSource).length);
+    for (const [name, branch] of curated.filter(game => !game.closedSource).map(game => [game.name, game.default_branch])) {
       await select.selectOption(name);
       const repo = `https://github.com/gamestudio42/${name}`;
       await expect(page.locator('.project-guide')).toHaveAttribute('href', `${repo}#readme`);

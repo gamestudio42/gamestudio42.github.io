@@ -382,5 +382,165 @@
     "platforms": [
       "browser"
     ]
+  },
+  {
+    "name": "porco",
+    "title": "PORCO",
+    "tagline": {
+      "en": "An old man, a pig and the rain.",
+      "pt": "Um velho, uma porca e a chuva.",
+      "es": "Un viejo, una cerda y la lluvia.",
+      "fr": "Un vieil homme, une truie et la pluie.",
+      "de": "Ein alter Mann, ein Schwein und der Regen."
+    },
+    "cover": "/assets/games/porco-full.webp",
+    "coverSmall": "/assets/games/porco-800.webp",
+    "coverWidth": 1600,
+    "coverHeight": 800,
+    "genre": "adventure",
+    "tech": [
+      "JavaScript",
+      "Three.js",
+      "Web Audio"
+    ],
+    "order": 11,
+    "play": "https://gamestudio42.github.io/porco/",
+    "code": "https://github.com/gamestudio42/porco",
+    "fork": "https://github.com/gamestudio42/porco/fork",
+    "commits": "https://github.com/gamestudio42/porco/commits",
+    "atom": "https://github.com/gamestudio42/porco/releases.atom",
+    "default_branch": "main",
+    "platforms": [
+      "browser"
+    ],
+    "featured": "banner",
+    "closedSource": true
+  },
+  {
+    "name": "mata-fechada",
+    "title": "Mata Fechada: Kurityva",
+    "tagline": {
+      "en": "Care for a fictional Guarani village, pass its knowledge on, and keep the trail from reaching it.",
+      "pt": "Cuide de uma aldeia guarani fictícia, passe adiante o que ela sabe e não deixe a trilha chegar.",
+      "es": "Cuida una aldea guaraní ficticia, transmite lo que sabe y no dejes que la senda llegue a ella.",
+      "fr": "Prenez soin d’un village guarani fictif, transmettez son savoir et empêchez la piste de l’atteindre.",
+      "de": "Sorge für ein fiktives Guaraní-Dorf, gib sein Wissen weiter und halte den Pfad von ihm fern."
+    },
+    "cover": "/assets/games/mata-fechada-full.webp",
+    "coverSmall": "/assets/games/mata-fechada-800.webp",
+    "coverWidth": 1520,
+    "coverHeight": 800,
+    "genre": "colony-builder",
+    "tech": [
+      "JavaScript",
+      "Three.js",
+      "Web Audio"
+    ],
+    "order": 11.1,
+    "play": "https://gamestudio42.github.io/mata-fechada/",
+    "code": "https://github.com/gamestudio42/mata-fechada",
+    "fork": "https://github.com/gamestudio42/mata-fechada/fork",
+    "commits": "https://github.com/gamestudio42/mata-fechada/commits",
+    "atom": "https://github.com/gamestudio42/mata-fechada/releases.atom",
+    "default_branch": "main",
+    "platforms": [
+      "browser"
+    ],
+    "featured": "card"
+  },
+  {
+    "name": "wakalaki",
+    "title": "WAKALAKI",
+    "tagline": {
+      "en": "Carry people and cargo along an Amazon river that never stays the same.",
+      "pt": "Leve gente e carga por um rio amazônico que nunca é o mesmo. A vida é o rio.",
+      "es": "Lleva gente y carga por un río amazónico que nunca es el mismo.",
+      "fr": "Transportez passagers et marchandises sur un fleuve amazonien toujours changeant.",
+      "de": "Bring Menschen und Fracht über einen Amazonasfluss, der sich ständig verändert."
+    },
+    "cover": "/assets/games/wakalaki-full.webp",
+    "coverSmall": "/assets/games/wakalaki-800.webp",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "genre": "simulation",
+    "tech": [
+      "JavaScript",
+      "Three.js",
+      "Web Audio"
+    ],
+    "order": 11.2,
+    "play": "https://gamestudio42.github.io/wakalaki/",
+    "code": "https://github.com/gamestudio42/wakalaki",
+    "fork": "https://github.com/gamestudio42/wakalaki/fork",
+    "commits": "https://github.com/gamestudio42/wakalaki/commits",
+    "atom": "https://github.com/gamestudio42/wakalaki/releases.atom",
+    "default_branch": "main",
+    "platforms": [
+      "browser"
+    ],
+    "featured": "card"
+  },
+  {
+    "name": "paiol",
+    "title": "Paiol",
+    "tagline": {
+      "en": "Build a cozy farmstead in the Brazilian countryside, piece by piece, until it becomes a village.",
+      "pt": "Monte uma propriedade no interior, peça por peça, até ela virar vila.",
+      "es": "Construye una finca en el interior de Brasil, pieza a pieza, hasta que sea un pueblo.",
+      "fr": "Bâtissez une ferme dans la campagne brésilienne, pièce par pièce, jusqu’à en faire un village.",
+      "de": "Baue Stück für Stück einen Hof im brasilianischen Hinterland, bis daraus ein Dorf wird."
+    },
+    "cover": "/assets/games/paiol-full.webp",
+    "coverSmall": "/assets/games/paiol-800.webp",
+    "coverWidth": 1280,
+    "coverHeight": 720,
+    "genre": "city-builder",
+    "tech": [
+      "TypeScript",
+      "Three.js"
+    ],
+    "order": 11.3,
+    "play": "https://gamestudio42.github.io/paiol/",
+    "code": "https://github.com/gamestudio42/paiol",
+    "fork": "https://github.com/gamestudio42/paiol/fork",
+    "commits": "https://github.com/gamestudio42/paiol/commits",
+    "atom": "https://github.com/gamestudio42/paiol/releases.atom",
+    "default_branch": "main",
+    "platforms": [
+      "browser"
+    ],
+    "featured": "card"
+  },
+  {
+    "name": "retomada",
+    "title": "Retomada",
+    "tagline": {
+      "en": "Fly the helicopter, find the illegal mine and command the teams, over the Amazon forest.",
+      "pt": "Pilote o helicóptero, ache o garimpo e comande as equipes, sobre a floresta amazônica.",
+      "es": "Pilota el helicóptero, encuentra la mina ilegal y dirige a los equipos sobre la selva amazónica.",
+      "fr": "Pilotez l’hélicoptère, trouvez la mine illégale et dirigez les équipes au-dessus de l’Amazonie.",
+      "de": "Flieg den Hubschrauber, finde die illegale Mine und führe die Teams über dem Amazonas-Regenwald."
+    },
+    "cover": "/assets/games/retomada-full.webp",
+    "coverSmall": "/assets/games/retomada-800.webp",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "genre": "flight",
+    "tech": [
+      "JavaScript",
+      "Three.js",
+      "Web Audio"
+    ],
+    "order": 11.4,
+    "play": "https://gamestudio42.github.io/retomada/",
+    "code": "https://github.com/gamestudio42/retomada",
+    "fork": "https://github.com/gamestudio42/retomada/fork",
+    "commits": "https://github.com/gamestudio42/retomada/commits",
+    "atom": "https://github.com/gamestudio42/retomada/releases.atom",
+    "default_branch": "main",
+    "platforms": [
+      "browser"
+    ],
+    "featured": "card"
   }
 ]
